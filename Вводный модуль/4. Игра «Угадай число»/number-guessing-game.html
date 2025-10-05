@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+
+    <title>Number guessing game</title>
+
+    <style>
+      html {
+        font-family: sans-serif;
+      }
+
+      body {
+        width: 50%;
+        max-width: 800px;
+        min-width: 480px;
+        margin: 0 auto;
+      }
+      
+      .form input[type="number"] {
+        width: 200px;
+      }
+
+      .lastResult {
+        color: white;
+        padding: 3px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Number guessing game</h1>
+
+    <p>We have selected a random number between 1 and 100. See if you can guess it in 10 turns or fewer. We'll tell you if your guess was too high or too low.</p>
+
+    <div class="form">
+      <label for="guessField">Enter a guess: </label>
+      <input type="number" min="1" max="100" required id="guessField" class="guessField">
+      <input type="submit" value="Submit guess" class="guessSubmit">
+    </div>
+
+    <div class="resultParas">
+      <p class="guesses"></p>
+      <p class="lastResult"></p>
+      <p class="lowOrHi"></p>
+    </div>
+  <!--
+    <script>
+
+      // Your JavaScript goes here
+
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+        const guesses = document.querySelector('.guesses')
+        const lastResult = document.querySelector('.lastResult')
+        const lowOrHi = document.querySelector('.lowOrHi')
+
+        const guessSubmit = document.querySelector('.guessSubmit')
+        const guessField = document.querySelector('.guessField')
+
+        let guessCount = 1
+        let resetButton
+
+        function checkGuess() {
+            const userGuess = Number(guessField.value)
+            if (guessCount === 1) {
+              guesses.textContent = 'Previous guesses: '
+            }
+            guesses.textContent += userGuess + ' '
+
+            if (userGuess === randomNumber) {
+              lastResult.textContent = 'Congratulations you got it!'
+              lastResult.style.backgroundColor = 'green'
+              lowOrHi.textContent = ''
+              setGameOver()
+            } else if (guessCount === 10) {
+              lastResult.textContent = 'GAME OVER!'
+              lowOrHi.textContent = ''
+              setGameOver()
+            } else {
+              lastResult.textContent = 'Wrong!'
+              lastResult.style.backgroundColor = 'red'
+              if (userGuess < randomNumber) {
+                lowOrHi.textContent = 'Your guess was too low!'
+              } else {
+                lowOrHi.textContent = 'Your guess was too high!'
+              }
+            } 
+
+            
+            guessCount++
+            guessField.value = ''
+            guessField.focus()
+        }
+
+        guessSubmit.addEventListener('click', checkGuess)
+
+        function setGameOver() {
+          guessField.disabled = true
+          guessSubmit.disabled = true
+          resetButton = document.createElement('button')
+          resetButton.textContent = 'Start new game'
+          document.body.append(resetButton)
+          resetButton.addEventListener('click', resetGame)
+        }
+
+        function resetGame() {
+          guessCount = 1
+
+           resetParas = document.querySelectorALL('.resultParas p') 
+           for (const resetPara of resetParas) {
+            resetPara.textContent = ''
+           }
+
+           resetButton.parentNode.removeChild(resetButton)
+
+           guessField.disabled = false
+           guessSubmit.disabled = false 
+           guessField.value = ''
+           guessField.focus()
+
+           lastResult.style.backgroundColor = 'white'
+
+           randomNumber = Math.floor(Math.random() * 100) + 1
+        }
+
+    </script>
+  -->
+
+    <script src=""></script>
+  </body>
+</html>
+
+<!---
+    Поиграйте в неё - познакомьтесь, прежде чем двигаться дальше.
+
+    Давайте представим, что ваш босс дал вам следующую информацию для создания этой игры:
+
+    Я хочу, чтобы ты создал простую игру по принципу "Угадай число". Игра должна случайным образом генерировать число от 0 до 100, затем игрок должен отгадать это число за 10 попыток. После каждой попытки игроку сообщают, угадал он число или не угадал, и если он ошибся, то ему сообщается, что загаданное число больше или меньше того, которое он ввёл. Также необходимо показывать игроку числа из его предыдущих попыток. Игра будет окончена, если игрок угадал число верно или если у него кончатся все попытки. После окончания игры игроку будет дана возможность сыграть в игру ещё раз".
+    Поглядев на это краткое изложение, первое, что мы можем сделать - это начать разбивать его на простые действия, максимально думая как программист:
+
+    Сгенерировать случайное число между 1 и 100.
+    Начать запись количества попыток игрока угадать число. Начать с 1.
+    Предоставить попытку угадать игроку загаданное число.
+    Как только попытка угадать была отправлена, сначала записать её где-нибудь, чтобы пользователь мог увидеть свои предыдущие попытки
+    Далее проверить, было ли это число верным.
+    Если число верное:
+    Показать поздравительное сообщение.
+    Оградить игрока от дальнейшей возможности ввода чисел (это испортит игру).
+    Предоставить возможность для перезапуска игры.
+    Если число неверное и есть попытки:
+    Сказать игроку, что он не угадал.
+    Разрешить ему использовать ещё попытку.
+    Повысить число попыток на 1.
+    Если число неверное и попыток нет:
+    Сказать игроку, что игра окончена.
+    Оградить игрока от дальнейшей возможности ввода чисел (это испортит игру).
+    Предоставить возможность для перезапуска игры.
+    Во время перезапуска игры убедиться, что игровая логика и пользовательский интерфейс полностью сбросились на начальные значения и далее перейти обратно к пункту 1.
+    Давайте теперь перейдём к рассмотрению того, как мы можем превратить эти шаги в код, создавая примеры и исследуя возможности JavaScript по ходу.
+-->
